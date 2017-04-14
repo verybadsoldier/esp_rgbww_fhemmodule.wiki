@@ -56,16 +56,21 @@ Issues a 30 seconds fade which increases hue value by 40 degrees. When it finish
 All these commands can be used with a list of comma-separated channel abbreviatons as a parameter. `blink` can also be used with a time parameter.
 
 **Examples:**
+
 `set myLed pause`
+
 Pauses all channels.
 
 `set myLed pause h,s`
+
 Pauses hue and saturation channel.
 
 `set myLed blink 700`
+
 Issue a 700 ms blink on hue channel (default channel).
 
 `set myLed blink v,s 700`
+
 Issue a 700 ms blink on saturation and brightness channel.
 
 
