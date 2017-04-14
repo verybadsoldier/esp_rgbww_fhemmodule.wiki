@@ -1,0 +1,72 @@
+Welcome to the esp_rgbww_fhemmodule wiki!
+
+# Color Commands
+Channels that should not be affected by the command can be ommited.
+
+**Examples:**
+`set myLed hsv 50,,100`
+
+Sets hue to 50 and brightness to 100. Does not affect saturation.
+
+## Relative Values
+Instead of absolute target values it is also possible to use positive or negative relative values. Prepend color values either with `+` or with `-`.
+
+**Examples:**
+
+`set myLed +40,60,60`
+
+Increases hue value by 40 degree. Sets saturation and brightness to 60.
+
+
+# New Flags
+
+## Queueing Policy
+`q` - back queue
+
+`f` - front queue
+
+`e` - front_reset queue
+
+## Requeue flag
+`r` Use requeue
+
+## Named Animations
+Tag animations with a name and get an FHEM event `transition_finished`. The name has to be appened to the flags using the syntax ":<name>".
+
+**Examples:**
+
+`set myLed hue 80 10 q:setHueAnim`
+
+`set myLed hue 120 10 :setHueAnim`
+
+
+**Example:**
+
+`set myLed +40,, 30 r`
+
+Issues a 30 seconds fade which increases hue value by 40 degrees. When it finishes it will immediately re-added to the queue resulting in a endless hue loop.
+
+# New Commands
+`pause`
+`continue`
+`stop`
+`blink`
+`skip`
+
+All these commands can be used with a list of comma-separated channel abbreviatons as a parameter. `blink` can also be used with a time parameter.
+
+**Examples:**
+`set myLed pause`
+Pauses all channels.
+
+`set myLed pause h,s`
+Pauses hue and saturation channel.
+
+`set myLed blink 700`
+Issue a 700 ms blink on hue channel (default channel).
+
+`set myLed blink v,s 700`
+Issue a 700 ms blink on saturation and brightness channel.
+
+
+
