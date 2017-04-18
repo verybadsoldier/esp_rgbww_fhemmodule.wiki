@@ -1,5 +1,15 @@
 Welcome to the esp_rgbww_fhemmodule wiki!
 
+# Controller Configuration
+All controller configuration parameters can be obtained using the command `get <device> config` and will result in FHEM readings. All config readings will be prefixed by `config-`.
+
+All parameters can also be set using the command `set <device> config <parameter> <value>`
+
+**Example:**
+```
+set wz_lightLedTv config config-color-brightness-red 99
+```
+
 # Color Commands
 Channels that should not be affected by the command can be ommited.
 
