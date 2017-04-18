@@ -1,5 +1,18 @@
 Welcome to the esp_rgbww_fhemmodule wiki!
 
+# Controller Firmware Updates
+It is possible to update the controller firmware from within FHEM with the `set`command `fw_update`. The command will check the version of the target firmware and will only install it if it differs from the currently installed firmware. Use parameter `force` to skip this check. 
+
+**Syntax:**
+```
+set <device> fw_update <url> [<force>]
+```
+
+You can use a devspec to update all of your controllers with a single command:
+```
+set TYPE=LedController fw_update <url>
+```
+
 # Controller Configuration
 All controller configuration parameters can be obtained using the command `get <device> config` and will result in FHEM readings. All config readings will be prefixed by `config-`.
 
