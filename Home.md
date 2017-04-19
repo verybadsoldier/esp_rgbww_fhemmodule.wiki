@@ -29,6 +29,10 @@ All parameters can also be set using the command `set <device> config <parameter
 ```
 set wz_lightLedTv config config-color-brightness-red 99
 ```
+Some (most?) config parameters will need a reboot to take effect. So if in doubt better restart the device.
+
+# Restarting the Device
+The controller can be restarted from FHEM by using the command `restart`.
 
 # Color Commands
 Channels that should not be affected by the command can be ommited.
