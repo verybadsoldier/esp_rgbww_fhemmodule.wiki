@@ -1,7 +1,7 @@
 Welcome to the esp_rgbww_fhemmodule wiki!
 
 # Defining the FHEM Device
-The definition of the device in FHEM now also expects a port number which is to be used to connect to the physical device to receive notification events. If no port is given then it will default to port 9090 (which should be fine anyways).
+The definition of the device in FHEM now also accepts a port number which is to be used to connect to the physical device to receive notification events. If no port is given then it will default to port 9090 (which should be fine anyways).
 
 ```
 define <name> LedController <ip> [<port>]
