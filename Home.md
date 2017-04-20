@@ -76,7 +76,7 @@ Tag animations with a name and get an FHEM event `transition_finished`. The name
 
 **Example:**
 
-`set myLed +40,, 30 r`
+`set myLed hsv +40,, 30 r`
 
 Issues a 30 seconds fade which increases hue value by 40 degrees. When it finishes it will immediately re-added to the queue resulting in a endless hue loop.
 
