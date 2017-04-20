@@ -47,7 +47,7 @@ Instead of absolute target values it is also possible to use positive or negativ
 
 **Examples:**
 
-`set myLed +40,60,60`
+`set myLed hsv +40,60,60`
 
 Increases hue value by 40 degree. Sets saturation and brightness to 60.
 
@@ -107,5 +107,10 @@ Issue a 700 ms blink on hue channel (default channel).
 
 Issue a 700 ms blink on saturation and brightness channel.
 
+# Slave Sync
+To sync multiple devices it is possible to assign other devices as slave devices. All color commands and fades will be sent to the master and all its slave devices. To active the slave feature the attribute `slave` has to be used. Enter a list of device names separated by whitespaces.
 
-
+**Example:**
+```
+attr myLed slaves myOtherLed myThirdSlave
+```
