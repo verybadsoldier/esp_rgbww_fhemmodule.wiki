@@ -108,9 +108,21 @@ Issue a 700 ms blink on hue channel (default channel).
 Issue a 700 ms blink on saturation and brightness channel.
 
 # Slave Sync
-To sync multiple devices it is possible to assign other devices as slave devices. All color commands and fades will be sent to the master and all its slave devices. To active the slave feature the attribute `slave` has to be used. Enter a list of device names separated by whitespaces.
+To sync multiple devices it is possible to assign other devices as slave devices. All HSV color commands and fades will be sent to the master and all its slave devices. To activate the slave feature the attribute `slaves` has to be used. Enter a list of device names separated by whitespaces.
 
 **Example:**
 ```
 attr myLed slaves myOtherLed myThirdSlave
 ```
+
+
+It is also possible to define offset values to each channel for the slaves. So the slaves will show a different color than the master. Syntax:
+```
+<slaveName>:<offsetHue>,<offetSat>,<offetVal>
+```
+**Example:**
+```
+attr myLed slaves myOtherLed:-40,0,+10 myThirdSlave
+```
+
+So the device `myOtherLed` would be a slave of `myLed` but always with a hue value subtracted by `40` and a brightness value plus `10`.
