@@ -102,6 +102,7 @@ Pauses hue and saturation channel.
 # Blink
 Use command `blink` to let the controller execute a blink. Default blink period is 500 ms. You can specify a different 
 blink period if you want. It is also possible to control on which color channel (hue, saturation etc.) the blink is execute. The syntax for the channel(s) is the same as for the channel commands.
+All regular flags as used for the color commands are also supported (queque, requeue etc.).
 
 `set myLed blink 0.7`
 
@@ -110,6 +111,10 @@ Issue a 700 ms blink on hue channel (default channel).
 `set myLed blink (v,s) 1.4`
 
 Issue a 1400 ms blink on saturation and brightness channel.
+
+`set myLed blink (h) q`
+
+Queue a blink on the hue channel to the back of the queue.
 
 
 # Slave Sync
