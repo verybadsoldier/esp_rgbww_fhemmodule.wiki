@@ -80,14 +80,14 @@ Tag animations with a name and get an FHEM event `transition_finished`. The name
 
 Issues a 30 seconds fade which increases hue value by 40 degrees. When it finishes it will immediately re-added to the queue resulting in a endless hue loop.
 
-# New Commands
+# Channel Commands
 `pause`
 `continue`
 `stop`
 `blink`
 `skip`
 
-All these commands can be used with a list of comma-separated channel abbreviatons as a parameter. `blink` can also be used with a time parameter.
+All these commands can be used with a list of comma-separated channel abbreviatons as a parameter. The channels have to be put in parenthesis. `blink` can also be used with a time parameter.
 
 **Examples:**
 
@@ -95,17 +95,22 @@ All these commands can be used with a list of comma-separated channel abbreviato
 
 Pauses all channels.
 
-`set myLed pause h,s`
+`set myLed pause (h,s)`
 
 Pauses hue and saturation channel.
 
-`set myLed blink 700`
+# Blink
+Use command `blink` to let the controller execute a blink. Default blink period is 500 ms. You can specify a different 
+blink period if you want. It is also possible to control on which color channel (hue, saturation etc.) the blink is execute. The syntax for the channel(s) is the same as for the channel commands.
+
+`set myLed blink 0.7`
 
 Issue a 700 ms blink on hue channel (default channel).
 
-`set myLed blink v,s 700`
+`set myLed blink (v,s) 1.4`
 
-Issue a 700 ms blink on saturation and brightness channel.
+Issue a 1400 ms blink on saturation and brightness channel.
+
 
 # Slave Sync
 To sync multiple devices it is possible to assign other devices as slave devices. All HSV color commands and fades will be sent to the master and all its slave devices. To activate the slave feature the attribute `slaves` has to be used. Enter a list of device names separated by whitespaces.
