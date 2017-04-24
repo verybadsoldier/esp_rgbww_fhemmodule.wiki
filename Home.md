@@ -1,7 +1,7 @@
 Welcome to the esp_rgbww_fhemmodule wiki!
 
 # Defining the FHEM Device
-The definition of the device in FHEM now also accepts a port number which is to be used to connect to the physical device to receive notification events. If no port is given then it will default to port 9090 (which should be fine anyways).
+The definition of the device in FHEM now also accepts a port number which is to be used to connect to the physical device to receive notification events from the event server in realtime (requires enabled event server). If no port is given then it will default to port 9090 (which should be fine anyways).
 
 ```
 define <name> LedController <ip> [<port>]
@@ -22,10 +22,15 @@ You can use a devspec to update all of your controllers with a single command:
 set TYPE=LedController fw_update <url>
 ```
 
-# Controller Configuration
-All controller configuration parameters can be obtained using the command `get <device> config` and will result in FHEM readings. All config readings will be prefixed by `config-`.
+# Event Server
+The event server is a service running on the device that can notifiy all connected clients about events in realtime. Events can be color changes, finished animations or clock status. The server is running on TCP port 9090. All events are sent as JSON-RPC messages to all connected clients. The server is enabled by default. If FHEM cannot connect to it please check if it really is enabled. See this for details: [JSON-RPC Server](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#json-rpc-event-server)
 
-All parameters can also be set using the command `set <device> config <parameter> <value>`
+The FHEM will try to establish a connection to the device every 60 seconds. This connection will stay alive permanently to receive notifications which will result in FHEM readings and events.
+
+# Controller Configuration
+All controller configuration parameters can be obtained using the command `get <device> config` and will result in FHEM readings. This will happen automatically every time the module establishes a connection to the event server on the device (if the event server is enabled). All config readings will be prefixed by `config-`.
+
+All parameters can also be set using the command `set <device> config <parameter> <value>`.
 
 **Example:**
 ```
@@ -120,7 +125,7 @@ Queue a blink on the hue channel to the back of the queue.
 
 
 # Slave Sync
-To sync multiple devices it is possible to assign other devices as slave devices. All HSV color commands and fades will be sent to the master and all its slave devices. To activate the slave feature the attribute `slaves` has to be used. Enter a list of device names separated by whitespaces.
+To sync multiple devices it is possible to assign other devices as slave devices. All commands affecting the shown color will be sent to the master and all its slave devices at the (nearly) same time. To activate the slave feature the attribute `slaves` has to be used. Enter a list of device names separated by whitespaces.
 
 **Example:**
 ```
@@ -138,3 +143,7 @@ attr myLed slaves myOtherLed:-40,0,+10 myThirdSlave
 ```
 
 So the device `myOtherLed` would be a slave of `myLed` but always with a hue value subtracted by `40` and a brightness value plus `10`.
+
+Since the internal clocks of different devices do not run at excatly the same speed, you may experience color differences on long-running fades. To fix is it is recommended to use the clock synchronization feature of the firmare:
+[clock synchronization](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#clock-synchronization)
+
