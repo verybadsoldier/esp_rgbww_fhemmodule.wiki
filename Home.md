@@ -87,7 +87,7 @@ set myLed hsv 0,, 120 r
 set myLed blink (h) qr
 set myLed hsv 240,, 180 qr
 set myLed hsv 300,, 30 qr
-set myLed hsv ,80, 40
+set myLed hsv ,80, 40 r
 set myLed hsv ,20, 40 qr
 ```
 
