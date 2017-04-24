@@ -68,24 +68,44 @@ Increases hue value by 40 degree. Sets saturation and brightness to 60.
 
 `e` - front_reset queue
 
+Please see the firmware documentation for a description of the different queue policies:
+[Queue Policies](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Home/_edit#queue-policies)
+
 ## Requeue flag
-`r` Use requeue
+`r` - Use requeuing
+
+With the requeue flag it is possible to obtain complex fades that run in an endless loop. For detailed description please refer to the firmware documentation:
+[Requeue Flag](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Home/_edit#requeue-flag)
+
+**Example 1**
+
+The following example will demonstrate how to setup a color program consisting of different hue and effects that will run in an endless loop.
+It will change color to red (hue 0) in 120 seconds then do a hue blink and then change color to blue (hue 240) in 180 seconds, then fade to pink (hue 300) in 30 seconds. At the same time the saturation will shift permanently from 20 to 80 back and forth with a 40 seconds ramp. Both channels (hue and saturation) will do this in a loop.
+
+```
+set myLed hsv 0,, 120 r
+set myLed blink (h) qr
+set myLed hsv 240,, 180 qr
+set myLed hsv 300,, 30 qr
+set myLed hsv ,80, 40
+set myLed hsv ,20, 40 qr
+```
+
+**Example 2**
+
+This will create an endless hue loop by increasing the hue value by 40 degree with a 30 seconds ramp. As soon as this animation is finished it will be re-added to the queue (and therefore re-executed).
+
+`set myLed hsv +40,, 30 r`
 
 ## Named Animations
-Tag animations with a name and get an FHEM event `transition_finished`. The name has to be appened to the flags using the syntax ":<name>".
+Animations can be assigned a name. When a named animation finishes then FHEM will generate a reading `transitionFinished` containing the name of the finished animation in realtime.
+To issue a named animation the desired name has to be appended to the flags parameter separated by a colon character: `<flags>:<name>`. It also works with an empty flags parameter.
 
 **Examples:**
 
 `set myLed hue 80 10 q:setHueAnim`
 
 `set myLed hue 120 10 :setHueAnim`
-
-
-**Example:**
-
-`set myLed hsv +40,, 30 r`
-
-Issues a 30 seconds fade which increases hue value by 40 degrees. When it finishes it will immediately re-added to the queue resulting in a endless hue loop.
 
 # Channel Commands
 `pause`
@@ -146,4 +166,3 @@ So the device `myOtherLed` would be a slave of `myLed` but always with a hue val
 
 Since the internal clocks of different devices do not run at excatly the same speed, you may experience color differences on long-running fades. To fix is it is recommended to use the clock synchronization feature of the firmare:
 [clock synchronization](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#clock-synchronization)
-
