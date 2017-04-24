@@ -147,7 +147,7 @@ Queue a blink on the hue channel to the back of the queue.
 # Slave Sync
 To sync multiple devices it is possible to assign other devices as slave devices. All commands affecting the shown color will be sent to the master and all its slave devices at the (nearly) same time. To activate the slave feature the attribute `slaves` has to be used. Enter a list of device names separated by whitespaces.
 
-**Example:**
+**Example 1**
 ```
 attr myLed slaves myOtherLed myThirdSlave
 ```
@@ -157,7 +157,7 @@ It is also possible to define offset values to each channel for the slaves. So t
 ```
 <slaveName>:<offsetHue>,<offetSat>,<offetVal>
 ```
-**Example:**
+**Example 2**
 ```
 attr myLed slaves myOtherLed:-40,0,+10 myThirdSlave
 ```
@@ -165,4 +165,7 @@ attr myLed slaves myOtherLed:-40,0,+10 myThirdSlave
 So the device `myOtherLed` would be a slave of `myLed` but always with a hue value subtracted by `40` and a brightness value plus `10`.
 
 Since the internal clocks of different devices do not run at excatly the same speed, you may experience color differences on long-running fades. To fix is it is recommended to use the clock synchronization feature of the firmare:
-[clock synchronization](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#clock-synchronization)
+[Clock Synchronization](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#clock-synchronization)
+
+Please also see the firmware documentation for other methods to synchronize two or more devices using MQTT:
+[Device Synchronization / Slave Mode](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#device-synchronization--slave-mode)
