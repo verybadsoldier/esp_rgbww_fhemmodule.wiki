@@ -58,6 +58,15 @@ Channels that should not be affected by the command can be ommited.
 
 Sets hue to 50 and brightness to 100. Does not affect saturation.
 
+# Ramp Speeds
+It is possible to issue a color command with a fixed ramp speed instead of the usual ramp time. To issue such a command the time value has to be prefixed by the character `s`. The speed is defined as **percentage points (or hue degrees) per minute**.
+
+**Example:**
+```
+set wz_lightLedTest hue 120 s0.5
+```
+This would issue a slow running fade changing the hue value to a target value of `120` with a speed of `0.5` degree per minute. So with a current hue value of `100` the fade would take 40 minutes to execute.
+
 ## Relative Values
 Instead of absolute target values it is also possible to use positive or negative relative values. Prepend color values either with `+` or with `-`.
 
