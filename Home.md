@@ -187,3 +187,11 @@ Since the internal clocks of different devices do not run at excatly the same sp
 
 Please also see the firmware documentation for other methods to synchronize two or more devices using MQTT:
 [Device Synchronization / Slave Mode](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#device-synchronization--slave-mode)
+
+## Color Temperature
+Differing from the original FHEM module, the color temperature is no FHEM attribute here. The firmware will internally default to a temperature of `2700` K. With the `set`command `ct` you can set (and animate) the color temperature as desired. All the regular fade parameters are supported.
+
+**Example:**
+```
+set myLed ct 2943 120
+```
