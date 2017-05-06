@@ -1,9 +1,10 @@
 # Overview
-This is a heavily modified version of the FHEM module 32_LedController. To use it please download the latest version from the development branch:
+This is a heavily modified version of the FHEM module 32_LedController. The module can be added as an update repository to FHEM using this command:
+```
+update add https://raw.githubusercontent.com/verybadsoldier/esp_rgbww_fhemmodule/develop/controls_ledcontroller.txt
+```
 
-https://github.com/verybadsoldier/esp_rgbww_fhemmodule/raw/develop/FHEM/32_LedController.pm
-
-Sorry, there is no auto-update yet.
+Then execute  `update` to download (or update) it.
 
 This module will only work with the alternative controller firmware:
 
