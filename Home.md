@@ -12,6 +12,7 @@ https://github.com/verybadsoldier/esp_rgbww_firmware/wiki
 
 # Defining the FHEM Device
 The definition of the device in FHEM now also accepts a port number which is to be used to connect to the physical device to receive notification events from the event server in realtime (requires enabled event server). If no port is given then it will default to port 9090 (which should be fine anyways).
+**Hostname resolution is not supported, you have to use IPs!**
 
 ```
 define <name> LedController <ip> [<port>]
