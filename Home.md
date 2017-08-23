@@ -121,6 +121,11 @@ This will create an endless hue loop by increasing the hue value by 40 degree wi
 Animations can be assigned a name. When a named animation finishes then FHEM will generate a reading `transitionFinished` containing the name of the finished animation in realtime.
 To issue a named animation the desired name has to be appended to the flags parameter separated by a colon character: `<flags>:<name>`. It also works with an empty flags parameter.
 
+The transitionFinished event has the following format:
+`<name>,(requeued|finished)`
+
+Usually the flag `finished` will be used. It means the animation was finished. For animations tagged with the `requeue` the flag can also have the value `requeued`. It means the animation finished once but it has been requeued to the queue and it will run again.
+
 **Examples:**
 
 `set myLed hue 80 10 q:setHueAnim`
