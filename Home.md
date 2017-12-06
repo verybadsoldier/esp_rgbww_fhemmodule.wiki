@@ -30,7 +30,17 @@ set <device> fw_update [<url>] [<force>]
 
 You can use a devspec to update all of your controllers with a single command:
 ```
-set TYPE=LedController fw_update <url>
+set TYPE=LedController fw_update [<url>]
+```
+
+**NOTE:** 
+
+If you upgraded from the original firmware then please make sure that `ota/url` is pointing to the URL of the new firmware:
+`http://rgbww.dronezone.de/testing/version.json`
+
+You can configure this URL for all your devices with this command:
+```
+set TYPE=LedController config config-ota-url http://rgbww.dronezone.de/testing/version.json
 ```
 
 # Event Server
