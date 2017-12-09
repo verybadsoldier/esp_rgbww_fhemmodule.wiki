@@ -1,7 +1,7 @@
 # Overview
-This is a heavily modified version of the FHEM module 32_LedController. The module can be added as an update repository to FHEM using this command:
+This is a heavily modified version of the FHEM module `32_LedController`. This version has been rename to `32_EspLedController` to avoid confusing. The module can be added as an update repository to FHEM using this command:
 ```
-update add https://raw.githubusercontent.com/verybadsoldier/esp_rgbww_fhemmodule/develop/controls_ledcontroller.txt
+update add https://raw.githubusercontent.com/verybadsoldier/esp_rgbww_fhemmodule/develop/controls_espledcontroller.txt
 ```
 
 Then execute  `update` to download (or update) it.
@@ -25,7 +25,7 @@ The definition of the device in FHEM now also accepts a port number which is to 
 **Hostname resolution is not supported, you have to use IPs!**
 
 ```
-define <name> LedController <ip> [<port>]
+define <name> EspLedController <ip> [<port>]
 ```
 
 # Controller Firmware Updates
@@ -40,7 +40,7 @@ set <device> fw_update [<url>] [<force>]
 
 You can use a devspec to update all of your controllers with a single command:
 ```
-set TYPE=LedController fw_update [<url>]
+set TYPE=EspLedController fw_update [<url>]
 ```
 
 **NOTE:** 
@@ -50,7 +50,7 @@ If you upgraded from the original firmware then please make sure that `ota/url` 
 
 You can configure this URL for all your devices with this command:
 ```
-set TYPE=LedController config config-ota-url http://rgbww.dronezone.de/testing/version.json
+set TYPE=EspLedController config config-ota-url http://rgbww.dronezone.de/testing/version.json
 ```
 
 # Event Server
