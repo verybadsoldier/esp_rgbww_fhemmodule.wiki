@@ -222,3 +222,23 @@ Differing from the original FHEM module, the color temperature is no FHEM attrib
 ```
 set myLed ct 2943 120
 ```
+
+# Function Demonstrations
+These are some examples on how to use the new functions. They are not intended to be particular beautiful but are just meant as a technical demonstration.
+
+These commands are meant to run one after the other.
+
+Simply turn on with full brightness on color red:
+`set wz_lightLedCouch hsv 0,100,100`
+
+Run a simple cycle on the hue channel using a relative requeuing command (running 5 seconds for 90 degree). :
+`set wz_lightLedCouch hue +90 r 5`
+
+Fade the saturation up and down without affecting the hue cycle (since we are using two commands we have to use the command queue):
+`set wz_lightLedCouch sat 20 10 qr;set wz_lightLedCouch sat 100 10 qr`
+
+Now pause the hue animation (animation on the saturation channel will keep running):
+`set wz_lightLedCouch pause (h)`
+
+Later issue a `continue` command to let it run again (no channel parameter will continue all channels):
+`set wz_lightLedCouch continue`
