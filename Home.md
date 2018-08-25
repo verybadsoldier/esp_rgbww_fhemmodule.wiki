@@ -6,6 +6,8 @@ update add https://raw.githubusercontent.com/verybadsoldier/esp_rgbww_fhemmodule
 
 Then execute  `update` to download (or update) it.
 
+In some cases the 32_EspLedController.pm is not added to the folder /opt/fhem/FHEM. This can be recognised when a device should be added and the message in FHEM occurs: "Unknown module 32_EspLedController". In this case copy the file by an FTP program of your choice to the folder. (The pi user has by default not the rights to copy this file directly. Copy it to the home directory and than do a "mv 32_EspLedController.pm /opt/fhem/FHEM" in the ssh console.
+
 This module will only work with the alternative controller firmware:
 
 https://github.com/verybadsoldier/esp_rgbww_firmware/wiki
