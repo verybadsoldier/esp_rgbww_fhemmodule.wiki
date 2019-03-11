@@ -111,7 +111,7 @@ Increases hue value by 40 degree. Sets saturation and brightness to 60.
 `e` - front_reset queue
 
 Please see the firmware documentation for a description of the different queue policies:
-[Queue Policies](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Home/_edit#queue-policies)
+[Queue Policies](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#queue-policies)
 
 ## Requeue flag
 `r` - Use requeuing
