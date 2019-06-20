@@ -226,7 +226,7 @@ set myLed ct 2943 120
 ```
 
 ## Device Name
-By default the FHEM will assign the FHEM device name to the controller. If you don't want this you can use the attribute `deviceName` to assign a custom device name which will be set the next time the connections gets established.
+By default the FHEM will assign the FHEM device name to the controller. If you don't want this you can use the attribute `deviceName` to assign a custom device name which will be set the next time the connection is established.
 
 ## Secured API
 With firmware version `4.1.0` the controller supports securing its HTTP API using HTTP basic authentication (https://tools.ietf.org/html/rfc7617). To enable or disable the secured API use the set command `security`. After enabling the secured API you need to tell FHEM the password so FHEM can still communicate with the controller. Do this by setting the attribute `apiPassword`. **Warning:** The password is stored inside FHEM as plain text and shows up unencrypted as a regular attribute.
