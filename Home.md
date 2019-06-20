@@ -225,6 +225,28 @@ Differing from the original FHEM module, the color temperature is no FHEM attrib
 set myLed ct 2943 120
 ```
 
+## Device Name
+By default the FHEM will assign the FHEM device name to the controller. If you don't want this you can use the attribute `deviceName` to assign a custom device name which will be set the next time the connections gets established.
+
+## Secured API
+With firmware version `4.1.0` the controller supports securing its HTTP API using HTTP basic authentication (https://tools.ietf.org/html/rfc7617). To enable or disable the secured API use the set command `security`. After enabling the secured API you need to tell FHEM the password so FHEM can still communicate with the controller. Do this by setting the attribute `apiPassword`. **Warning:** The password is stored inside FHEM as plain text and shows up unencrypted as a regular attribute.
+
+`set <devicename> security <1|0> [<password>]`
+
+**Examples:**
+
+Enabling secured API
+
+```
+set myLed security 1 secret
+```
+
+Disabling
+
+```
+set myLed security 0
+```
+
 # Function Demonstrations
 These are some examples on how to use the new functions. They are not intended to be particular beautiful but are just meant as a technical demonstration.
 
