@@ -190,33 +190,6 @@ Issue a 1400 ms blink on saturation and brightness channel.
 
 Queue a blink on the hue channel to the back of the queue.
 
-
-# Slave Sync
-To sync multiple devices it is possible to assign other devices as slave devices. All commands affecting the shown color will be sent to the master and all its slave devices at the (nearly) same time. To activate the slave feature the attribute `slaves` has to be used. Enter a list of device names separated by whitespaces.
-
-**Example 1**
-```
-attr myLed slaves myOtherLed myThirdSlave
-```
-
-
-It is also possible to define offset values to each channel for the slaves. So the slaves will show a different color than the master. Syntax:
-```
-<slaveName>:<offsetHue>,<offetSat>,<offetVal>
-```
-**Example 2**
-```
-attr myLed slaves myOtherLed:-40,0,+10 myThirdSlave
-```
-
-So the device `myOtherLed` would be a slave of `myLed` but always with a hue value subtracted by `40` and a brightness value plus `10`.
-
-Since the internal clocks of different devices do not run at excatly the same speed, you may experience color differences on long-running fades. To fix is it is recommended to use the clock synchronization feature of the firmare:
-[Clock Synchronization](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#clock-synchronization)
-
-Please also see the firmware documentation for other methods to synchronize two or more devices using MQTT:
-[Device Synchronization / Slave Mode](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#device-synchronization--slave-mode)
-
 ## Color Temperature
 Differing from the original FHEM module, the color temperature is no FHEM attribute here. The firmware will internally default to a temperature of `2700` K. With the `set`command `ct` you can set (and animate) the color temperature as desired. All the regular fade parameters are supported.
 
