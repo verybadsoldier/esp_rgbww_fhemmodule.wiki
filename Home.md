@@ -100,6 +100,7 @@ Instead of absolute target values it is also possible to use positive or negativ
 
 Increases hue value by 40 degree. Sets saturation and brightness to 60.
 
+More details can be found here: https://github.com/verybadsoldier/esp_rgbww_firmware/wiki/Relative-Color-Values
 
 # New Flags
 
