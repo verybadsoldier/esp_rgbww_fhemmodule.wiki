@@ -111,7 +111,7 @@ More details can be found here: https://github.com/verybadsoldier/esp_rgbww_firm
 
 `e` - front_reset queue
 
-Please see the firmware documentation for a description of the different queue policies:
+When no queue flag is provided then it will default to `single`. Please see the firmware documentation for a description of the different queue policies:
 [Queue Policies](https://github.com/verybadsoldier/esp_rgbww_firmware/wiki#queue-policies)
 
 ## Requeue flag
